@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import FluidBackdrop from "@/components/FluidBackdrop";
+import SubtleDustTrail from "@/components/InteractiveDust";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -42,8 +43,11 @@ export default function RootLayout({
       <body className="bg-transparent text-white min-h-screen selection:bg-white selection:text-black relative overflow-x-hidden">
 
         
-        {/* Fluid Canvas Background simulation */}
+        {/* Fluid Canvas Background */}
         <FluidBackdrop />
+
+        {/* Interactive dust trail — follows cursor */}
+        <SubtleDustTrail />
 
         {children}
       </body>
