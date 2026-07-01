@@ -30,44 +30,49 @@ export default function Workflow() {
 
 
   return (
-    <section className="w-full px-6 md:px-12 py-20 bg-[#050505] border-t border-neutral-900 flex flex-col items-start">
+    <section className="w-full px-6 md:px-12 py-24 md:py-32 bg-transparent border-t border-[#1F1F1F] flex flex-col items-start">
       {/* Section Tag */}
-      <span className="font-clash font-extrabold text-[12px] md:text-[14px] text-neutral-500 tracking-[0.15em] mb-4 uppercase">
+      <span className="font-mono text-xs md:text-sm text-emerald-500 tracking-[0.2em] mb-4 uppercase">
         {sectionLabel}
       </span>
 
       {/* Heading & Subtitle */}
-      <h2 className="font-clash font-black text-[36px] sm:text-[52px] md:text-[68px] leading-none text-white uppercase tracking-tight mb-6">
+      <h2 className="font-clash font-bold text-[36px] sm:text-[52px] md:text-[68px] leading-none text-white uppercase tracking-tight mb-6">
         {title}
       </h2>
-      <p className="font-sans text-[15px] md:text-[18px] font-light leading-relaxed text-neutral-400 max-w-[680px] mb-16">
+      <p className="font-sans font-medium text-[15px] md:text-[18px] leading-relaxed text-neutral-400 max-w-[680px] mb-16">
         {subtitle}
       </p>
 
-      {/* 3-Stage Progress Grid */}
+      {/* Vertical Timeline */}
       <motion.div 
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-100px" }}
-        className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 w-full mb-16 relative"
+        className="flex flex-col w-full pl-3 md:pl-4"
       >
         {stages.map((stageItem, index) => (
           <motion.div 
             key={index}
             variants={itemVariants}
-            className="flex flex-col items-start border-l-2 border-neutral-800 pl-6 py-2 hover:border-brand-green transition-colors duration-300 group"
+            className="relative flex flex-col items-start pl-8 pb-12 last:pb-0 border-l border-neutral-800 w-full group"
           >
+            {/* Green Dot centered on the vertical line */}
+            <div className="absolute w-3 h-3 bg-emerald-500 rounded-full -left-[6.5px] top-1.5 flex items-center justify-center">
+              <div className="absolute w-5 h-5 bg-emerald-500/20 rounded-full animate-ping"></div>
+            </div>
+
             {/* Stage Label */}
-            <span className="font-clash font-bold text-[11px] md:text-[12px] text-brand-green tracking-[0.1em] mb-2 uppercase">
+            <span className="font-mono text-[11px] md:text-[12px] text-emerald-500 tracking-[0.1em] mb-2 uppercase select-none">
               {stageItem.stage}
             </span>
             {/* Stage Title */}
-            <h4 className="font-clash font-black text-[20px] sm:text-[24px] text-white uppercase tracking-tight mb-4 group-hover:text-brand-green transition-colors duration-300">
+            <h4 className="font-clash font-bold text-[22px] sm:text-[26px] text-white uppercase tracking-tight mb-3 group-hover:text-emerald-500 transition-colors duration-300">
               {stageItem.title}
             </h4>
             {/* Stage Description */}
-            <p className="font-sans text-[13px] md:text-[14px] leading-relaxed text-neutral-400 group-hover:text-neutral-300 transition-colors duration-300">
+            <p className="font-sans font-medium text-[14px] md:text-[16px] leading-relaxed text-neutral-400 group-hover:text-neutral-300 transition-colors duration-300 max-w-[640px]">
               {stageItem.text}
             </p>
           </motion.div>
@@ -75,20 +80,20 @@ export default function Workflow() {
       </motion.div>
 
       {/* Guarantees Badges Grid */}
-      <div className="flex flex-wrap gap-4 w-full justify-start items-center border-t border-neutral-900 pt-10">
+      <div className="flex flex-wrap gap-4 w-full justify-start items-center border-t border-[#1F1F1F] pt-10">
         {guarantees.map((guarantee, idx) => (
           <div 
             key={idx}
-            className="flex items-center gap-2.5 bg-[#0c0c0c] border border-neutral-800 rounded-full px-5 py-2.5 hover:border-neutral-600 transition-all duration-300 group cursor-default"
+            className="flex items-center gap-2.5 bg-white/[0.02] backdrop-blur-xl border border-white/[0.05] shadow-xl rounded-full px-5 py-2.5 hover:bg-white/[0.06] hover:border-white/[0.1] transition-all duration-300 group cursor-default"
           >
             {/* Pulse Indicator */}
             {guarantee.hasPulse ? (
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-green opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-green"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10b981] opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10b981]"></span>
               </span>
             ) : (
-              <span className="h-2 w-2 rounded-full bg-neutral-600 group-hover:bg-neutral-400 transition-colors duration-300"></span>
+              <span className="h-2 w-2 rounded-full bg-[#1f1f1f] group-hover:bg-neutral-400 transition-colors duration-300"></span>
             )}
             
             <span className="font-sans font-medium text-[12px] md:text-[13px] tracking-wide text-neutral-300 group-hover:text-white transition-colors duration-300">

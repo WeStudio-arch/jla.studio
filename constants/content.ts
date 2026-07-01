@@ -13,7 +13,7 @@ export const PORTFOLIO_CONTENT = {
     { id: "04", title: "MOTION   DESIGN", description: "Fluid micro-interactions, bespoke animations, and high-end digital motion crafted to bring static interfaces to life." }
   ],
   workflow: {
-    sectionLabel: "01 // THE WORKFLOW",
+    sectionLabel: "02 // THE WORKFLOW",
     title: "HOW WE BUILD.",
     subtitle: "No guesswork, no agency bloat. A linear, uncompromising design protocol engineered for speed.",
     stages: [
@@ -27,12 +27,19 @@ export const PORTFOLIO_CONTENT = {
       { text: "Flat-Rate Pricing", hasPulse: false }
     ]
   },
+  manifesto: {
+    sectionLabel: "01 // THE MANIFESTO",
+    title: "WE BUILD FOR THE BOLD.",
+    paragraph1: "The digital landscape is drowning in recycled templates and safe, invisible design. WE STUDIO was engineered to be the antidote. An independent digital practice operating completely outside the traditional agency model.",
+    paragraph2: "No bloat. No middle management. Just uncompromising art direction, pixel-perfect interfaces, and digital environments built to dominate. We strip away the noise until only pure signal remains.",
+    location: "BASED IN MADAGASCAR // DEPLOYING WORLDWIDE",
+  },
   climax: {
-    sectionLabel: "02 // INITIATION",
+    sectionLabel: "03 // INITIATION",
     titleLine1: "HAVE A VISION?",
     titleLine2: "LET'S BUILD IT.",
     email: "jeanlucanicet@gmail.com",
-    phone: "+261 34 71 018 49",
+    phone: "+261 34 71 016 49",
     footerNoise: "LET'S MAKE NOISE.",
     copyrightLeft: "© 2026 WE STUDIO. ALL RIGHTS RESERVED.",
     copyrightRight: "DESIGNED & ENGINEERED FROM SCRATCH."

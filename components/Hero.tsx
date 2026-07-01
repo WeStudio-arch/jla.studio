@@ -15,13 +15,14 @@ export default function Hero() {
   };
 
   return (
-    <section className="w-full pt-16 pb-20 px-6 md:px-12 flex flex-col items-start bg-[#050505] overflow-hidden">
+    <section className="w-full py-24 md:py-32 px-6 md:px-12 flex flex-col items-start bg-transparent overflow-hidden">
       {/* Animated Hero Title */}
       <motion.h1 
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
-        className="font-clash text-[42px] sm:text-[60px] md:text-[84px] lg:text-[104px] font-black leading-[0.9] tracking-[-0.03em] text-white max-w-[90%] uppercase select-none mb-8"
+        className="font-clash font-bold text-5xl md:text-7xl lg:text-[7rem] leading-[0.9] tracking-tighter text-white max-w-[95%] uppercase select-none mb-8 w-full break-words"
+        style={{ textShadow: "0 2px 30px rgba(0,0,0,0.8), 0 0 60px rgba(0,0,0,0.5)" }}
       >
         {title}
       </motion.h1>
@@ -31,7 +32,8 @@ export default function Hero() {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
-        className="text-[16px] md:text-[20px] font-sans font-light leading-relaxed text-neutral-400 max-w-[620px] mb-10"
+        className="text-[16px] md:text-[20px] font-sans font-medium leading-relaxed text-neutral-100 max-w-[620px] mb-10"
+        style={{ textShadow: "0 1px 8px rgba(0,0,0,0.9), 0 2px 20px rgba(0,0,0,0.7)" }}
       >
         {subtitle}
       </motion.p>
@@ -45,7 +47,7 @@ export default function Hero() {
       >
         <button 
           onClick={handleCtaClick}
-          className="group relative flex items-center gap-3 bg-white text-black font-clash font-semibold text-[15px] md:text-[17px] tracking-wide uppercase px-8 py-3.5 rounded-full hover:bg-brand-green hover:scale-[1.03] transition-all duration-300 shadow-[4px_4px_0px_0px_rgba(255,255,255,0.15)] hover:shadow-[4px_4px_0px_0px_#00ff66] active:translate-y-1"
+          className="group relative flex items-center gap-3 bg-white text-black font-clash font-bold text-[15px] md:text-[17px] tracking-wide uppercase px-8 py-3.5 rounded-full hover:bg-[#10b981] hover:scale-[1.03] transition-all duration-300 shadow-[4px_4px_0px_0px_rgba(255,255,255,0.15)] hover:shadow-[4px_4px_0px_0px_#10b981] active:translate-y-1"
         >
           {cta}
           <span className="w-8 h-8 rounded-full border border-black/10 flex items-center justify-center bg-black/5 group-hover:bg-black/10 transition-colors">
@@ -54,7 +56,10 @@ export default function Hero() {
         </button>
 
         {/* Sub CTA Subtext */}
-        <span className="text-[12px] md:text-[13px] font-sans tracking-wide text-neutral-500 font-medium">
+        <span
+          className="text-[12px] md:text-[13px] font-sans tracking-wide text-neutral-300 font-medium"
+          style={{ textShadow: "0 1px 6px rgba(0,0,0,0.9)" }}
+        >
           {subCta}
         </span>
       </motion.div>

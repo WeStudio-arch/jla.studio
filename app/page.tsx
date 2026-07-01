@@ -2,13 +2,14 @@ import React from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import BentoGrid from "@/components/BentoGrid";
+import Manifesto from "@/components/Manifesto";
 import Workflow from "@/components/Workflow";
 import Initiation from "@/components/Initiation";
 import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-[#050505] text-white flex flex-col font-sans selection:bg-white selection:text-black">
+    <div className="relative w-full min-h-screen bg-transparent text-white flex flex-col font-sans selection:bg-white selection:text-black">
       {/* Structural Header Navigation */}
       <Header />
       
@@ -24,6 +25,11 @@ export default function Home() {
           <BentoGrid />
         </div>
         
+        {/* Manifesto Strategic Section */}
+        <div className="w-full max-w-[1400px]">
+          <Manifesto />
+        </div>
+        
         {/* Operational Workflow Execution Stage */}
         <div className="w-full max-w-[1400px]">
           <Workflow />
@@ -35,8 +41,8 @@ export default function Home() {
         </div>
       </main>
       
-      {/* High Contrast White Brutalist Footer */}
-      <div className="w-full flex justify-center bg-white">
+      {/* High Contrast Dark Brutalist Footer */}
+      <div className="w-full flex justify-center bg-transparent">
         <div className="w-full max-w-[1400px]">
           <Footer />
         </div>

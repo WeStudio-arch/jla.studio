@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import FluidBackdrop from "@/components/FluidBackdrop";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -38,9 +39,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} scroll-smooth`}>
-      <body className="bg-[#050505] text-white min-h-screen selection:bg-white selection:text-black">
-        {/* Film grain/noise overlay */}
-        <div className="noise-overlay" />
+      <body className="bg-transparent text-white min-h-screen selection:bg-white selection:text-black relative overflow-x-hidden">
+
+        
+        {/* Fluid Canvas Background simulation */}
+        <FluidBackdrop />
+
         {children}
       </body>
     </html>
